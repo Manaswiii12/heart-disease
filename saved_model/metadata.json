@@ -1,0 +1,60 @@
+{
+  "model_name": "Random Forest",
+  "training_date": "2026-04-20T19:35:27.198594",
+  "dataset_size": 920,
+  "train_size": 736,
+  "test_size": 184,
+  "features": [
+    "id",
+    "age",
+    "trestbps",
+    "chol",
+    "thalch",
+    "oldpeak",
+    "ca"
+  ],
+  "feature_importance": {
+    "id": 38.71,
+    "oldpeak": 15.08,
+    "thalch": 10.71,
+    "age": 10.56,
+    "chol": 10.46,
+    "ca": 9.58,
+    "trestbps": 4.9
+  },
+  "performance": {
+    "accuracy": 0.8532608695652174,
+    "precision": 0.8378378378378378,
+    "recall": 0.9117647058823529,
+    "f1": 0.8732394366197184,
+    "roc_auc": 0.9267097082735533,
+    "cross_val_score": 0.9083839717444053
+  },
+  "all_models_performance": {
+    "Random Forest": {
+      "accuracy": 0.8532608695652174,
+      "precision": 0.8378378378378378,
+      "recall": 0.9117647058823529,
+      "f1": 0.8732394366197184,
+      "roc_auc": 0.9267097082735533,
+      "cross_val_score": 0.9083839717444053
+    },
+    "Logistic Regression": {
+      "accuracy": 0.7663043478260869,
+      "precision": 0.7920792079207921,
+      "recall": 0.7843137254901961,
+      "f1": 0.7881773399014778,
+      "roc_auc": 0.8434959349593496,
+      "cross_val_score": 0.8411075033568258
+    },
+    "SVM": {
+      "accuracy": 0.7934782608695652,
+      "precision": 0.8137254901960784,
+      "recall": 0.8137254901960784,
+      "f1": 0.8137254901960784,
+      "roc_auc": 0.8217360114777619,
+      "cross_val_score": 0.8040180766739032
+    }
+  },
+  "feature_count": 7
+}

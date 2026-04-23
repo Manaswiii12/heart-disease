@@ -1,0 +1,410 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Details - Heart Disease Prediction{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="prediction-header-detail mb-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h2>Prediction Details</h2>
+                        <p class="text-muted">{{ prediction.created_at.strftime('%B %d, %Y at %H:%M %p') }}</p>
+                    </div>
+                    <span class="risk-badge risk-{{ prediction.risk_category.lower() }}" style="font-size: 1.1rem;">
+                        {{ prediction.risk_category }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Risk Summary -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-heartbeat"></i> Risk Assessment</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="text-center mb-3">
+                                <h6 class="text-muted">Risk Percentage</h6>
+                                <h2 style="color: {% if prediction.risk_percentage < 30 %}#27ae60{% elif prediction.risk_percentage < 70 %}#f39c12{% else %}#e74c3c{% endif %};">
+                                    {{ prediction.risk_percentage }}%
+                                </h2>
+                                <div style="height: 8px; background: #ecf0f1; border-radius: 4px; overflow: hidden;">
+                                    <div style="width: {{ prediction.risk_percentage }}%; height: 100%; background: linear-gradient(90deg, #27ae60, #f39c12, #e74c3c); transition: width 0.3s ease;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="text-center">
+                                <h6 class="text-muted">Risk Category</h6>
+                                <h3 class="mb-3">{{ prediction.risk_category }}</h3>
+                                <small class="text-muted">
+                                    {% if prediction.risk_category == 'Low' %}
+                                    Your risk level is low. Continue regular monitoring.
+                                    {% elif prediction.risk_category == 'Medium' %}
+                                    Your risk level is moderate. Consult your doctor.
+                                    {% else %}
+                                    Your risk level is high. Seek immediate medical attention.
+                                    {% endif %}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clinical Data -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-stethoscope"></i> Clinical Data</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">Age</div>
+                                <div class="data-value">{{ prediction.age|int }} years</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">Sex</div>
+                                <div class="data-value">{% if prediction.sex == 0 %}Female{% else %}Male{% endif %}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">Chest Pain Type</div>
+                                <div class="data-value">{{ prediction.chest_pain_type|int }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">Resting Blood Pressure</div>
+                                <div class="data-value">{{ prediction.resting_bp|int }} mmHg</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">Cholesterol</div>
+                                <div class="data-value">{{ prediction.cholesterol|int }} mg/dL</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">Fasting Blood Sugar</div>
+                                <div class="data-value">{% if prediction.fasting_blood_sugar == 0 %}&lt;120 mg/dL{% else %}&gt;120 mg/dL{% endif %}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">Rest ECG</div>
+                                <div class="data-value">{{ prediction.rest_ecg|int }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">Max Heart Rate</div>
+                                <div class="data-value">{{ prediction.max_heart_rate|int }} bpm</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">Exercise Induced Angina</div>
+                                <div class="data-value">{% if prediction.exercise_induced_angina == 0 %}No{% else %}Yes{% endif %}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">ST Depression</div>
+                                <div class="data-value">{{ prediction.st_depression|round(2) }} mm</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">ST Slope</div>
+                                <div class="data-value">{{ prediction.st_slope|int }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="data-item">
+                                <div class="data-label">Number of Major Vessels</div>
+                                <div class="data-value">{{ prediction.num_major_vessels|int }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Importance -->
+            {% if feature_importance %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Feature Importance</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Top factors that influenced this prediction:</p>
+                    <table class="table table-sm">
+                        <tbody>
+                            {% for feature, importance in feature_importance.items() %}
+                            <tr>
+                                <td>
+                                    <strong>{{ feature }}</strong>
+                                    <div style="height: 6px; background: #ecf0f1; border-radius: 3px; margin-top: 5px;">
+                                        <div style="width: {{ importance }}%; height: 100%; background: linear-gradient(90deg, #3498db, #2980b9); border-radius: 3px;"></div>
+                                    </div>
+                                </td>
+                                <td class="text-end" style="width: 60px;">
+                                    <strong>{{ importance|int }}%</strong>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Model Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-microchip"></i> Model Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="data-item">
+                                <div class="data-label">Model Used</div>
+                                <div class="data-value">{{ prediction.model_name }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="data-item">
+                                <div class="data-label">Input Mode</div>
+                                <div class="data-value">{{ prediction.input_mode }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb"></i> Recommendations</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <strong>📋 Medical Disclaimer:</strong> This system is for educational purposes only. 
+                        Always consult with a qualified healthcare provider for medical advice, diagnosis, and treatment.
+                    </div>
+
+                    {% if prediction.risk_category == 'High' %}
+                    <div class="alert alert-danger">
+                        <h6><i class="fas fa-exclamation-triangle"></i> URGENT ACTION REQUIRED</h6>
+                        <p>Your risk assessment indicates a high possibility of heart disease. 
+                        Please seek immediate medical attention from a cardiologist.</p>
+                    </div>
+                    {% endif %}
+
+                    <div class="recommendation-items">
+                        <h6>General Health Recommendations:</h6>
+                        <ul>
+                            <li><strong>Regular Monitoring:</strong> Check blood pressure regularly (daily if hypertensive)</li>
+                            <li><strong>Medication Adherence:</strong> Take prescribed medications as directed</li>
+                            <li><strong>Lifestyle Changes:</strong> Consider lifestyle modifications suggested below</li>
+                            <li><strong>Follow-up Visits:</strong> Schedule regular check-ups with your doctor</li>
+                        </ul>
+                    </div>
+
+                    <div class="recommendation-items mt-3">
+                        <h6>📊 Diet:</h6>
+                        <ul>
+                            <li>Reduce sodium intake to less than 2,300mg per day</li>
+                            <li>Limit saturated fats and trans fats</li>
+                            <li>Increase fruits, vegetables, and whole grains</li>
+                            <li>Choose lean proteins (fish, chicken, legumes)</li>
+                        </ul>
+                    </div>
+
+                    <div class="recommendation-items mt-3">
+                        <h6>🏃 Exercise:</h6>
+                        <ul>
+                            <li>Aim for 150 minutes of moderate-intensity aerobic activity per week</li>
+                            <li>Include muscle-strengthening activities 2+ days per week</li>
+                            <li>Consult your doctor before starting new exercise programs</li>
+                            <li>Gradually increase activity levels</li>
+                        </ul>
+                    </div>
+
+                    <div class="recommendation-items mt-3">
+                        <h6>💤 Lifestyle:</h6>
+                        <ul>
+                            <li>Get 7-9 hours of quality sleep per night</li>
+                            <li>Manage stress through relaxation techniques</li>
+                            <li>Quit smoking if applicable</li>
+                            <li>Limit alcohol consumption</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-grid gap-2">
+                <a href="/api/prediction/{{ prediction.id }}/report" class="btn btn-success btn-lg">
+                    <i class="fas fa-download"></i> Download Full PDF Report
+                </a>
+                <a href="/dashboard" class="btn btn-primary btn-lg">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Quick Stats -->
+            <div class="card sticky-top mb-4" style="top: 20px;">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-info-circle"></i> Summary</h5>
+                </div>
+                <div class="card-body">
+                    <div class="summary-item mb-3">
+                        <span class="summary-label">Risk Level</span>
+                        <span class="risk-badge risk-{{ prediction.risk_category.lower() }}" style="float: right;">
+                            {{ prediction.risk_category }}
+                        </span>
+                    </div>
+                    <div class="summary-item mb-3">
+                        <span class="summary-label">Risk Percentage</span>
+                        <span class="summary-value" style="float: right;">{{ prediction.risk_percentage }}%</span>
+                    </div>
+                    <div class="summary-item mb-3">
+                        <span class="summary-label">Patient Age</span>
+                        <span class="summary-value" style="float: right;">{{ prediction.age|int }}</span>
+                    </div>
+                    <div class="summary-item mb-3">
+                        <span class="summary-label">Blood Pressure</span>
+                        <span class="summary-value" style="float: right;">{{ prediction.resting_bp|int }} mmHg</span>
+                    </div>
+                    <div class="summary-item mb-3">
+                        <span class="summary-label">Cholesterol</span>
+                        <span class="summary-value" style="float: right;">{{ prediction.cholesterol|int }} mg/dL</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Prediction Date</span>
+                        <span class="summary-value" style="float: right; font-size: 0.9rem;">{{ prediction.created_at.strftime('%m/%d/%Y') }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Information -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-book"></i> About Risk Levels</h5>
+                </div>
+                <div class="card-body">
+                    <div class="risk-info mb-3">
+                        <h6 class="text-success">
+                            <i class="fas fa-check-circle"></i> Low Risk (0-30%)
+                        </h6>
+                        <small>Continue regular health monitoring and maintain healthy lifestyle.</small>
+                    </div>
+                    <div class="risk-info mb-3">
+                        <h6 class="text-warning">
+                            <i class="fas fa-exclamation-circle"></i> Medium Risk (30-70%)
+                        </h6>
+                        <small>Consult with your doctor about preventive measures and lifestyle changes.</small>
+                    </div>
+                    <div class="risk-info">
+                        <h6 class="text-danger">
+                            <i class="fas fa-times-circle"></i> High Risk (70-100%)
+                        </h6>
+                        <small>Seek immediate medical attention from a cardiologist.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.data-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.data-item:last-child {
+    border-bottom: none;
+}
+
+.data-label {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.data-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-top: 5px;
+}
+
+.recommendation-items {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+}
+
+.recommendation-items ul {
+    margin: 10px 0 0 20px;
+    padding: 0;
+}
+
+.recommendation-items li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.summary-label {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.summary-value {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.risk-info {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.risk-info h6 {
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.risk-info small {
+    line-height: 1.4;
+    color: #555;
+}
+</style>
+{% endblock %}
